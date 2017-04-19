@@ -12,7 +12,7 @@ If you use many queries like this, you can convert these two text fields to the 
 First, we need to add an automatic cast from large text objects to jsonb. PostgreSQL does not automatically cast from text to json, but we do not want to change the source-code to explicitly insert jsonb, since that would break the cases where the columns are still text. Therefore we need to have PostgreSQL handle the conversion.
 
 ```
-CREATE OR REPLACE FUNCTION varchar_to_jsonb(varchar) RETURNS jsonb AS $$
+CREATE OR REPLACE FUNCTION varchar_to_jsonb(text) RETURNS jsonb AS $$
 SELECT $1::jsonb; 
 $$ LANGUAGE SQL IMMUTABLE;
 
@@ -21,7 +21,7 @@ SELECT encode(lo_get($1),'escape')::jsonb;
 $$ LANGUAGE SQL IMMUTABLE;
 
 CREATE CAST (oid AS jsonb) WITH FUNCTION oid_to_jsonb(oid) AS IMPLICIT;
-CREATE CAST (varchar AS jsonb) WITH FUNCTION varchar_to_jsonb(varchar) AS IMPLICIT;
+CREATE CAST (varchar AS jsonb) WITH FUNCTION varchar_to_jsonb(text) AS IMPLICIT;
 ```
 
 Next, we can convert the existing text columns to jsonb. _**Make a backup of your database first!**_
