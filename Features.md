@@ -33,7 +33,10 @@
 * $filter - Full support.
   * Arbitrary deep searches. For instance, you can find all Things that have ever been in a certain location with:
     * `.../v1.0/Things?$filter=st_within(HistoricalLocations/Location/location, geography'POLYGON((7.5 51.5, 7.5 53.5, 8.5 53.5, 8.5 51.5, 7.5 51.5))')`
-  * Unfortunately, SensorThingsAPI nor OData defines functions for interval logic like overlaps, starts, meets, etc.
+  * Unfortunately, neither SensorThingsAPI nor OData defines functions for interval logic like overlaps, starts, meets, etc.
+    This is being worked on, but not standardised yet. Our suggestions for changes to the SensorThings API can be [found here](https://github.com/hylkevds/SensorThingsAPI/blob/timeFunctions/15-078r6.html)
+    * The best way to compare time intervals is to use the time functions:
+      Before, After, Meets, During, Overlaps, Starts, Finishes
     * When comparing time intervals (`Datastream/phenomenonTime`, `Datastream/resultTime`, `Observation/validTime` and (possibly) `Observation/phenomenonTime`) to time instants:
       * equal tests of the time instant is inside the interval (inclusive)
       * not equal tests of the time instant is outside the interval (exclusive)
@@ -50,8 +53,10 @@
     * If the filter is numeric ($filter=result gt 3), string results are ignored
     * If the filter is string-based ($filter=result gt '3'), numbers are cast to strings.
     * If the filter is direct ($filter=result), only boolean results are used.
-  * Filtering on complex (JSON) properties (Observations?$filter=parameters/depth gt 10)
-    * Direct filtering on boolean fields: (Things?$filter=properties/prop2)
+  * Filtering on complex (JSON) properties
+    * Defaults to String compares: (Observations?$filter=parameters/owner eq 'MyCo')
+    * Numeric compares: (Observations?$filter=parameters/depth gt 10)
+    * Direct filtering on boolean fields: (Things?$filter=properties/valid)
 
 
 ## DataArray Extension Support
