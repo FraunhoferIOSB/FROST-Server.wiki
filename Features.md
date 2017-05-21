@@ -50,13 +50,18 @@
     * Adding / subtracting a duration to / from a datetime results in a datetime
     * Adding / subtracting a duration to / from a time interval results in a time interval
   * When filtering on Observations/result:
-    * If the filter is numeric ($filter=result gt 3), string results are ignored
-    * If the filter is string-based ($filter=result gt '3'), numbers are cast to strings.
-    * If the filter is direct ($filter=result), only boolean results are used.
-  * Filtering on complex (JSON) properties
-    * Defaults to String compares: (Observations?$filter=parameters/owner eq 'MyCo')
-    * Numeric compares: (Observations?$filter=parameters/depth gt 10)
-    * Direct filtering on boolean fields: (Things?$filter=properties/valid)
+    * If the filter is numeric or boolean ($filter=result gt 3), string results are ignored
+    * If the filter is string-based ($filter=result gt '3'), all results are cast to strings
+    * If the filter is direct ($filter=result), only boolean results are used
+  * Filtering on complex (JSON) properties:
+    * Behaves the same as on Observations/result (only casts to string, never to number/boolean)
+    * Can filter on arbitrary deep trees (Things?$filter=properties/some/deeply/nested/value eq 5)
+    * Can address array elements using [#], where # is the 0-based array index of the desired element. Also works for nested arrays, and objects in arrays:
+      * Things?$filter=properties/array[1] eq 5
+      * Things?$filter=properties/array[1][0] eq 5
+      * Things?$filter=properties/array[1][0]/name eq 5
+    * Can also be used as function parameters:
+      * Things?$filter=substring(properties/names[1], 1, 4) eq 'bcd'
 
 
 ## DataArray Extension Support
@@ -82,7 +87,6 @@ different result values are stored in the multiObservationDataTypes field.
 
 ## To Do:
 * Backends for different databases
-* Investigate which additional database indices are needed
 * Extensions:
   * Batch Requests
 
