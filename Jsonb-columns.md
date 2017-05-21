@@ -31,4 +31,4 @@ alter table "OBSERVATIONS" alter column "PARAMETERS" set data type jsonb USING "
 alter table "THINGS" alter column "PROPERTIES" set data type jsonb USING "PROPERTIES"::jsonb;
 ```
 
-That's it, your queries should now be faster already. You can now add indices on these columns as well. See the PostgreSQL manual on [jsonb type](https://www.postgresql.org/docs/9.5/static/datatype-json.html) for information about this.
+That's it, your queries should now be faster already. If you often use specific queries, you can also add [indices for those queries](https://www.postgresql.org/docs/9.5/static/indexes-expressional.html).
