@@ -1,12 +1,5 @@
 Welcome to the SensorThingsServer wiki!
 
-Some helpful pages are:
-1. [Features](Features): Features of the SensorThingsServer
-1. [Installation](Installation): Installing the SensorThingsServer
-1. [Jsonb-columns](Jsonb-columns): Improving performance if you filter on json properties
-1. [Example-queries](Example-queries): A few example queries
-
-
 ## Tips & Tricks
 * Improving performance when filtering on Thing/properties or Observation/parameters: [Jsonb columns](Jsonb-columns)
 * By default, only primary and foreign keys have indices on them. If your database grows large
