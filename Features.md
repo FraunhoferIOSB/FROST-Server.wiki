@@ -33,6 +33,7 @@
 * $filter - Full support.
   * Arbitrary deep searches. For instance, you can find all Things that have ever been in a certain location with:
     * `.../v1.0/Things?$filter=st_within(HistoricalLocations/Location/location, geography'POLYGON((7.5 51.5, 7.5 53.5, 8.5 53.5, 8.5 51.5, 7.5 51.5))')`
+  * Comparing different properties. You can store a threshold in the properties field of a Thing, and then compare the Observation results to this: `.../v1.0/Datastream(x)/Observations?$filter=result sub Datastream/Thing/properties/threshold gt 0`
   * Unfortunately, neither SensorThingsAPI nor OData defines functions for interval logic like overlaps, starts, meets, etc.
     This is being worked on, but not standardised yet. Our suggestions for changes to the SensorThings API can be [found here](https://github.com/hylkevds/SensorThingsAPI/blob/timeFunctions/15-078r6.html)
     * The best way to compare time intervals is to use the time functions:
@@ -85,6 +86,13 @@ different result values are stored in the multiObservationDataTypes field.
   * on properties (e.g. v1.0/Things(1)/name)
 
 
+## Backends
+There are three backends available:
+* The default backend, using sequential numbers as IDs
+* The String-id backend, using Strings as IDs, by default generated using uuid_generate_v1mc()
+* The UUID-id backend, using UUIDs as IDs, by default generated using uuid_generate_v1mc()
+
+
 ## To Do:
 * Backends for different databases
 * Extensions:
@@ -102,3 +110,4 @@ Differences between the two versions:
 * The official version does not yet test any functions.
 * The official version does not yet test time interval and time duration handling.
 * The official version does neither test MQTT creation of observations nor subscription to entity changes & inserts. See https://github.com/opengeospatial/ets-sta10/pull/20
+* The official version only supports servers that use Integer numbers as entity ids.
