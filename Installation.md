@@ -38,6 +38,10 @@ Next you need to set up a password for the `postgres` admin account, and set up 
     1. Enter the query `CREATE EXTENSION postgis;`
     1. Click the green "run" button
 
+1. (Optional) If you want to use UUIDs as ID, initialise the uuid-ossp extension
+    1. Enter the query `CREATE EXTENSION uuid-ossp;`
+    1. Click the green "run" button
+
 You now have PostgreSQL installed, with an empty database ready for use by the SensorThingsServer.
 
 ## Install tomcat
@@ -62,6 +66,7 @@ You need to change some things:
 * the url from `jdbc:postgresql://database:5432/sensorthings` to `jdbc:postgresql://localhost:5432/sensorthings`
 * the username to what you set up in step 3.2 above
 * the password to what you set up in step 3.3 above
+* If you want to use String or UUID ids, change the persistence.persistenceManagerImplementationClass
 
 After saving the file, Tomcat will automatically reload the service.
 
