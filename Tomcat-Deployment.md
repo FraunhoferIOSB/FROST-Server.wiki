@@ -2,6 +2,11 @@
 
 You can either download Tomcat from the [tomcat website](https://tomcat.apache.org/download-80.cgi), or use the version of you distribution.
 
+## Add the PostgreSQL and PostGIS jars to Tomcat 
+Copy the [Postgres JDBC jar](http://repo.maven.apache.org/maven2/org/postgresql/postgresql/9.4.1212/postgresql-9.4.1212.jar)
+and the [postgis jar](http://repo.maven.apache.org/maven2/net/postgis/postgis-jdbc/2.2.1/postgis-jdbc-2.2.1.jar)
+to `$CATALINA_HOME/lib`.
+
 ## Deploy the SensorThingsServer in Tomcat
 
 Copy the `SensorThingsServer-x.x.war` to the tomcat `webapps` folder. It's best to rename the war to just `SensorThingsServer.war` to make upgrading easier when a new version is release.
