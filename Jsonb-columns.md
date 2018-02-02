@@ -27,7 +27,16 @@ CREATE CAST (varchar AS jsonb) WITH FUNCTION text_to_jsonb(text) AS IMPLICIT;
 Next, we can convert the existing text columns to jsonb. _**Make a backup of your database first!**_
 
 ```
+alter table "DATASTREAMS" alter column "PROPERTIES" set data type jsonb USING "PROPERTIES"::jsonb;
+alter table "FEATURES" alter column "PROPERTIES" set data type jsonb USING "PROPERTIES"::jsonb;
+alter table "LOCATIONS" alter column "PROPERTIES" set data type jsonb USING "PROPERTIES"::jsonb;
+alter table "MULTI_DATASTREAMS" alter column "PROPERTIES" set data type jsonb USING "PROPERTIES"::jsonb;
+alter table "MULTI_DATASTREAMS" alter column "OBSERVATION_TYPES" set data type jsonb USING "OBSERVATION_TYPES"::jsonb;
+alter table "MULTI_DATASTREAMS" alter column "UNIT_OF_MEASUREMENTS" set data type jsonb USING "UNIT_OF_MEASUREMENTS"::jsonb;
 alter table "OBSERVATIONS" alter column "PARAMETERS" set data type jsonb USING "PARAMETERS"::jsonb;
+alter table "OBSERVATIONS" alter column "RESULT_JSON" set data type jsonb USING "RESULT_JSON"::jsonb;
+alter table "OBS_PROPERTIES" alter column "PROPERTIES" set data type jsonb USING "PROPERTIES"::jsonb;
+alter table "SENSORS" alter column "PROPERTIES" set data type jsonb USING "PROPERTIES"::jsonb;
 alter table "THINGS" alter column "PROPERTIES" set data type jsonb USING "PROPERTIES"::jsonb;
 ```
 
