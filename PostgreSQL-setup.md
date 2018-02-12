@@ -36,7 +36,7 @@ Next you need to set up a password for the `postgres` admin account, and set up 
     1. Click the green "run" button
 
 1. (Optional) If you want to use UUIDs as ID, initialise the uuid-ossp extension
-    1. Enter the query `CREATE EXTENSION uuid-ossp;`
+    1. Enter the query `CREATE EXTENSION "uuid-ossp";`
     1. Click the green "run" button
 
 You now have PostgreSQL installed, with an empty database ready for use by the SensorThingsServer.
