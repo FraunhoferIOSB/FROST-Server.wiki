@@ -2,7 +2,7 @@
 
 If you have docker and docker-compose
 
-1. Download our docker-compose file:
+1. Download our [docker-compose](https://raw.githubusercontent.com/FraunhoferIOSB/FROST-Server/master/docker-compose.yaml) file:
 
     ```wget https://raw.githubusercontent.com/FraunhoferIOSB/FROST-Server/master/docker-compose.yaml```
 
@@ -11,7 +11,7 @@ If you have docker and docker-compose
 4. Click `Database Status and Update`
 5. Click `Do Update`
    You now have an initialised, empty database.
-6. Fetch a json file with some demo entities:
+6. Fetch a json file with some [demo entities](https://gist.githubusercontent.com/hylkevds/4ffba774fe0128305047b7bcbcd2672e/raw/demoEntities.json):
 
     ```wget https://gist.githubusercontent.com/hylkevds/4ffba774fe0128305047b7bcbcd2672e/raw/demoEntities.json```
 
