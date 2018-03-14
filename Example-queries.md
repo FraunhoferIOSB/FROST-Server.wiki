@@ -13,6 +13,27 @@ v1.0/Observations
   &$filter=overlaps(phenomenonTime, 2017-10-10T07:00:00Z/2017-10-11T07:00:00Z)
 ```
 
+All observations with an even result
+```
+Observations?$filter=result mod 2 eq 0
+```
+
+Datastreams that have data for the ObservedProperty with id 1
+```
+Datastreams?$filter=ObservedProperty/@iot.id eq 1
+```
+
+Filtering Observations where result is greater than a threshold stored in the properties of their Thing. The "add 0" is to indicate we want to use a numeric comparison. Since both Observation/result and Thing/properties can be anything, the server defaults to a (safe) string-comparison.
+```
+Observations?$filter=result gt Datastream/Things/properties/max add 0
+```
+
+Functions work for Ordering
+```
+Datastreams?$orderby=length(name) desc
+```
+
+
 All things, with their current Locations and Datastreams, and for those Datastreams the ObservedProperty and the last Observation:
 ```
 v1.0/Things
