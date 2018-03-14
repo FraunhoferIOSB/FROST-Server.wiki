@@ -23,7 +23,7 @@ Datastreams that have data for the ObservedProperty with id 1
 Datastreams?$filter=ObservedProperty/@iot.id eq 1
 ```
 
-Filtering Observations where result is greater than a threshold stored in the properties of their Thing. The "add 0" is to indicate we want to use a numeric comparison. Since both Observation/result and Thing/properties can be anything, the server defaults to a (safe) string-comparison.
+Filtering Observations where result is greater than a threshold stored in the properties of their Thing. The "add 0" is to indicate we want to use a numeric comparison. Since both Observation/result and Thing/properties can be anything, the server would otherwise default to a (safe) string-comparison.
 ```
 Observations?$filter=result gt Datastream/Things/properties/max add 0
 ```
