@@ -13,6 +13,20 @@ v1.0/Observations
   &$filter=overlaps(phenomenonTime, 2017-10-10T07:00:00Z/2017-10-11T07:00:00Z)
 ```
 
+The observations of a Datastream, for the last day:
+
+```
+Datastreams(1)/Observations?$filter=phenomenonTime gt now() sub duration'P1D'
+```
+
+
+The observations of a Datastream, for the last days, where the number of days is configured in properties/days of the Datastream:
+
+```
+Datastreams(1)/Observations?$filter=phenomenonTime gt now() sub duration'P1D' mul (Datastream/properties/days)
+```
+
+
 All observations with an even result
 ```
 Observations?$filter=result mod 2 eq 0
