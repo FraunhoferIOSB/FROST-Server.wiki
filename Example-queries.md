@@ -23,7 +23,7 @@ Datastreams(1)/Observations?$filter=phenomenonTime gt now() sub duration'P1D'
 The observations of a Datastream, for the last days, where the number of days is configured in properties/days of the Datastream:
 
 ```
-Datastreams(1)/Observations?$filter=phenomenonTime gt now() sub duration'P1D' mul (Datastream/properties/days)
+Datastreams(1)/Observations?$filter=phenomenonTime gt now() sub duration'P1D' mul Datastream/properties/days
 ```
 
 
