@@ -10,7 +10,8 @@ to `$CATALINA_HOME/lib`.
 ## Deploy FROST-Server in Tomcat
 
 Copy the `FROST-Server-x.x.war` to the tomcat `webapps` folder. It's best to rename the war to just `FROST-Server.war` to make upgrading easier when a new version is release.
-If you deploy the FROST-Server for the first time, a configuration file is copied to `conf/Catalina/localhost/FROST-Server.xml`. You need to edit this file, and set up the database connection details.
+If you deploy the FROST-Server for the first time, a configuration file is copied to `conf/Catalina/localhost/FROST-Server.xml`. You need to edit this file, and set up the database connection details. If this file is not automatically copied (this depends on the Tomcat setting `copyXML`) you can manually copy the file from `${APPBASE}/META-INF/context.xml`. The XML file needs to have the same name as the name of the war file. See https://ci.apache.org/projects/tomcat/tomcat9/docs/config/automatic-deployment.html for details.
+
 ```
 <Resource
     name="jdbc/sensorThings" auth="Container"
