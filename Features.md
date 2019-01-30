@@ -85,6 +85,11 @@ different result values are stored in the multiObservationDataTypes field.
   * on entities (e.g. v1.0/Things(1))
   * on properties (e.g. v1.0/Things(1)/name)
 
+## Batch Processing
+* Batch processing is implemented as it is specified. There are some open questions as to whether 
+  the specification is useful, or needs to be improved. See:
+  - https://github.com/opengeospatial/sensorthings/issues/41
+  - https://github.com/opengeospatial/sensorthings/issues/43
 
 ## Backends
 There are three backends available:
@@ -95,16 +100,14 @@ There are three backends available:
 
 ## To Do:
 * Backends for different databases
-* Extensions:
-  * Batch Requests
 
 
 ## Conformance Test Compliance
 
 OGC publishes a conformance test at [GitHub](https://github.com/opengeospatial/ets-sta10). The goal of this implementation of the API is to be fully compliant with the test suite. This test suite is still a work in progress, so as the tests change, the implementation might no longer pass.
 At the same time, the test suite is only intended to be a minimum requirement for implementations. Therefore we have a fork of the test suite with additional tests, published [here](https://github.com/hylkevds/ets-sta10).
-Differences between the two versions:
-* The official version does not check whether the server returns numeric observation results as numeric, and string results as strings. See https://github.com/opengeospatial/ets-sta10/pull/15
+Some of the differences between the two versions:
+* The official version does not check whether the server returns observation results exactly as they are put in. See https://github.com/opengeospatial/ets-sta10/pull/15
 * The official version only tests String comparisons on Observation results, not numerical comparisons. See https://github.com/opengeospatial/ets-sta10/issues/14
 * The official version does not yet test operator precedence. See https://github.com/opengeospatial/ets-sta10/pull/17
 * The official version does not yet test any functions.
