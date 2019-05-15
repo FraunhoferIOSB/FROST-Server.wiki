@@ -72,7 +72,7 @@ v1.0/Things
   &$expand=
     Locations
       ($select=name,description,location,@iot.id)
-    Datastreams
+    ,Datastreams
       ($select=name,description,@iot.id
       ;$expand=
         Sensor
