@@ -7,10 +7,10 @@ and you notice a significant slowdown, you should check which queries you use mo
 add indices for those queries. A very common one is probably for 
 Datastreams(x)/observations?$orderby=phenomenonTime desc
   ```
-  CREATE INDEX "OBS-DS_ID-PHTIME_SE-O_ID"
+  CREATE INDEX "OBS-DS_ID-PHTIME_SE"
     ON "OBSERVATIONS"
     USING btree
-    ("DATASTREAM_ID", "PHENOMENON_TIME_START" DESC, "PHENOMENON_TIME_END" DESC, "ID");
+    ("DATASTREAM_ID", "PHENOMENON_TIME_START" DESC, "PHENOMENON_TIME_END" DESC);
   ```
 
 ## Experimental Features
