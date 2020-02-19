@@ -2,7 +2,8 @@ You need java JDK 8 and Maven to compile the SensorThingsServer. For the tests t
 
 1. Checkout the project from github: `git clone https://github.com/FraunhoferIOSB/SensorThingsServer.git`
 2. Go to the project root (The top-most directory with a pom.xml) `cd SensorThingsServer`
-3. Init the submodules `git submodule init`
-4. Update the submodules `git submodule update`
-5. Give the command `mvn clean install`
-   This should build the war file in `SensorThingsServer/target/`
+3. Give the command `mvn clean install`
+   This should build the war files in 
+   * `FROST-Server.MQTTP/target/`
+   * `FROST-Server.HTTP/target/`
+   * `FROST-Server.MQTT/target/`
