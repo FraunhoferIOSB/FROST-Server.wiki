@@ -12,6 +12,4 @@ Things that are missing from the SensorThings API
 * `@context` in every json response, linking to the $metadata document
 * `metadata=none|minimal|full`: https://docs.oasis-open.org/odata/odata-json-format/v4.01/odata-json-format-v4.01.html#_Toc38457725
 * Multi-field primary keys (ids)
-* Removing references:  
-  https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part2-url-conventions.html#sec_AddressingReferencesbetweenEntities  
-  https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_RemoveaReferencetoanEntity
+* Removing references: [AddressingReferencesbetweenEntities](https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part2-url-conventions.html#sec_AddressingReferencesbetweenEntities) [RemoveaReferencetoanEntity](https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html#sec_RemoveaReferencetoanEntity)
