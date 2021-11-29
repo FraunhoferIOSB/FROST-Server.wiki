@@ -15,9 +15,11 @@ Things that are different between OData and the SensorThings API
   These IDs in OData can be Dereferenceable, but don't have to be. If they are this can be annotated with [DereferenceableIDs](https://github.com/oasis-tcs/odata-vocabularies/blob/main/vocabularies/Org.OData.Core.V1.md#DereferenceableIDs).
   These IDs can follow OData standard URL patterns. If they do, this can be annotated with [ConventionalIDs](https://github.com/oasis-tcs/odata-vocabularies/blob/main/vocabularies/Org.OData.Core.V1.md#ConventionalIDs).
 * `@iot.id` is a normal field (usually `id`)  
-  The SensorThings API uses the name `@iot.id` for the primary key field. Even though this name starts with an `@`, this has no special meaning.
+  The SensorThings API uses the name `@iot.id` for the primary key field. Even though this name starts with an `@`, this has no special meaning. The `@` and `.` do confuse clients.
 * `@iot.navigationLink` == `@navigationLink`  
   The semantics are the same.
+
+Things that STA has that can not easily be mapped to OData:
 * Type ANY doesn't exist in OData 4.0
 * No TimeInterval or TimeValue, only `Edm.DateTimeOffset`. This is an issue for `Observation/phenomenonTime`, `Observation/validTime`, `Datastream/phenomenonTime` and `Datastream/resultTime`.
   One solution would be to just use `Edm.String`, but this doesn't help clients. A better solution is to split the interval into `intervalProperty.start` and `intervalProperty.end` in the OData interface.
