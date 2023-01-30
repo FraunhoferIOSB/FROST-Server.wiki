@@ -1,3 +1,5 @@
+## For HTTP
+
 For each Entity:
 
 - Can User read the Entity
@@ -20,3 +22,8 @@ For each Entity:
 
 If a user can not read an Entity, they can not link to the Entity.
 A user may be able to read an Entity, but not be allowed to link to that Entity.
+
+## For MQTT
+
+Default: Check for each user for each entity
+
