@@ -1,3 +1,4 @@
+Discussion: https://github.com/opengeospatial/sensorthings/issues/136
 
 |  | STA | OData 4.0 | OData 4.01 |
 | --- | --- | --- | --- |
