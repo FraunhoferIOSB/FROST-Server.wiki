@@ -7,7 +7,7 @@ Discussion: https://github.com/opengeospatial/sensorthings/issues/136
 | ID property | `@iot.id` | `id` (@ and . confuse clients) | `id` (@ and . confuse clients) |
 | Context | | `@odata.context` | `@context` |
 | Flexible Properties | property type ANY | not supported | Edm.Untyped |
-| Time Interval/Value | `phenomenonTime`, `validTime` | not supported | not supported, use `phenomenonTime.start` and `phenomenonTime.end`? |
+| Time Interval/Value | `phenomenonTime`, `validTime` | not supported | not supported, use a complex property `phenomenonTime/start` and `phenomenonTime/end`? |
 | Non existing entities | `404 Not Found` | `204 No Content` | `204 No Content` |
 | Updating relations | Add only | Add only, remove using $ref | deep updates |
 | Specifying related entities | @iot.id (primary key) | @id (selfLink) | @id (selfLink) |
@@ -26,7 +26,7 @@ Things that are different between OData and the SensorThings API
 Things that STA has that can not easily be mapped to OData:
 * Type ANY doesn't exist in OData 4.0
 * No TimeInterval or TimeValue, only `Edm.DateTimeOffset`. This is an issue for `Observation/phenomenonTime`, `Observation/validTime`, `Datastream/phenomenonTime` and `Datastream/resultTime`.
-  One solution would be to just use `Edm.String`, but this doesn't help clients. A better solution is to split the interval into `intervalProperty.start` and `intervalProperty.end` in the OData interface.
+  One solution would be to just use `Edm.String`, but this doesn't help clients. A better solution is to turn the interval into a complex property with an `intervalProperty/start` and `intervalProperty/end` in the OData interface.
 
 Things that are missing from the SensorThings API
 * Metadata document
