@@ -17,6 +17,7 @@ Things that are different between OData and the SensorThings API
   These IDs can follow OData standard URL patterns. If they do, this can be annotated with [ConventionalIDs](https://github.com/oasis-tcs/odata-vocabularies/blob/main/vocabularies/Org.OData.Core.V1.md#ConventionalIDs).
 * `@iot.id` is a normal field (usually `id`)  
   The SensorThings API uses the name `@iot.id` for the primary key field. Even though this name starts with an `@`, this has no special meaning. The `@` and `.` do confuse clients.
+* In OData the fields making up the Primary Key are simply fields. The CSDL lists the primary key fields of each entity type.
 * `@iot.navigationLink` == `@navigationLink`  
   The semantics are the same.
 * Non-existing entity -> `204 No Content` instead of `404 Not Found`.
