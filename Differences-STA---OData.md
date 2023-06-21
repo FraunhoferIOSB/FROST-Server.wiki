@@ -9,6 +9,7 @@ Discussion: https://github.com/opengeospatial/sensorthings/issues/136
 | Flexible Properties | property type ANY | not supported | Edm.Untyped |
 | Time Interval/Value | `phenomenonTime`, `validTime` | not supported | not supported, use `phenomenonTime.start` and `phenomenonTime.end`? |
 | Non existing entities | `404 Not Found` | `204 No Content` | `204 No Content` |
+| Updating relations | Add only | Add only, remove using $ref | deep updates |
 
 Things that are different between OData and the SensorThings API
 * SelfLinks: `@iot.selfLink` == `@id`  
