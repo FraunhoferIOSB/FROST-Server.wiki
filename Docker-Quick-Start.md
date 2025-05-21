@@ -13,7 +13,7 @@ If you have docker and docker-compose
 
 4. Post it to the server:
 
-    ```curl -X POST -H "Content-Type: application/json" -d @demoEntities.json http://localhost:8080/FROST-Server/v1.0/Things```
+    ```curl -X POST -H "Content-Type: application/json" -d @demoEntities.json http://localhost:8080/FROST-Server/v1.1/Things```
 
-5. Browse to http://localhost:8080/FROST-Server/v1.0
+5. Browse to http://localhost:8080/FROST-Server/v1.1
 6. Enjoy!
