@@ -1,6 +1,8 @@
 ## Install tomcat
 
-You can either download Tomcat from the [tomcat website](https://tomcat.apache.org/download-80.cgi), or use the version of you distribution.
+You can either download Tomcat from the [tomcat website](https://tomcat.apache.org/whichversion.html), or use the version of you distribution.
+For FROST-Server 2.5 and later you need at least Tomcat 10.
+For FROST-Server 2.4 and earlier you need Tomcat 9.
 
 ## Add the PostgreSQL and PostGIS jars to Tomcat 
 Copy the [Postgres JDBC jar](http://repo.maven.apache.org/maven2/org/postgresql/postgresql/9.4.1212/postgresql-9.4.1212.jar)
